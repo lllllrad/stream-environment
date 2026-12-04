@@ -136,3 +136,7 @@ Actual OBS capture, the ten-second viewer-comprehension goal, and the full eight
 For token-free content/layout suggestions, omit `DASHBOARD_PRODUCER_TOKEN` and use the public proposal mode described above. For authenticated producer access, register a producer in the operator UI, leave automatic publication disabled for reviewed suggestions, and grant the content fields it needs. Launch `node scripts/mcp.ts` from a local MCP host with `DASHBOARD_URL` and `DASHBOARD_PRODUCER_TOKEN`. The adapter exposes `get_capabilities`, `get_sources`, `get_context`, `get_layouts`, `render_preview`, `validate`, `propose`, `apply` and `heartbeat`, using the same authenticated HTTP command handler as other clients. See [MCP setup and actual content examples](docs/mcp.md).
 
 The requirements already cover current activity, recap, events, notices and session wording proposals (sections 8–9), independently of reported work items. The optional adapter from section 10.2 is now implemented. Operator approval controls publication; public OBS pages require no login.
+
+## Warudo setup
+
+See the [Warudo migration guide](warudo/README.md) for the scene, tracking blueprints, and Windows restore script.

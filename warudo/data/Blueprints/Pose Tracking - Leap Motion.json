@@ -1,0 +1,2623 @@
+{
+  "id": "25b477ba-dbd7-4324-a36d-61ed8f043605",
+  "enabled": true,
+  "name": "Pose Tracking - Leap Motion",
+  "order": 0,
+  "group": null,
+  "panningX": 333.15506,
+  "panningY": 283.076935,
+  "scaling": 1,
+  "nodes": {
+    "9a5be77f-c00a-491c-b0ba-4a4a4efd85aa": {
+      "typeId": "1f534893-b790-4472-be13-51f85bc95d36",
+      "name": "GET_LEAPMOTION_TRACKER_DATA",
+      "dataOutputs": {
+        "IsTracked": {
+          "type": "bool",
+          "properties": {
+            "order": 14,
+            "hidden": false,
+            "disabled": false,
+            "label": "IS_TRACKED",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IsTracked"
+        },
+        "IsLeftHandTracked": {
+          "type": "bool",
+          "properties": {
+            "order": 18,
+            "hidden": false,
+            "disabled": false,
+            "label": "IS_LEFT_HAND_TRACKED",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IsLeftHandTracked"
+        },
+        "IsRightHandTracked": {
+          "type": "bool",
+          "properties": {
+            "order": 22,
+            "hidden": false,
+            "disabled": false,
+            "label": "IS_RIGHT_HAND_TRACKED",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IsRightHandTracked"
+        },
+        "BoneRotations": {
+          "type": "UnityEngine.Quaternion[]",
+          "properties": {
+            "order": 26,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_ROTATIONS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "BoneRotations"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 912,
+      "y": 974,
+      "id": "9a5be77f-c00a-491c-b0ba-4a4a4efd85aa",
+      "version": 0,
+      "dataInputs": {
+        "Tracker": {
+          "type": "Warudo.Plugins.LeapMotion.Assets.LeapMotionTrackerAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"b632b9de-31f2-4a38-b725-354368e8641f\",\"name\":\"Leap Motion Tracker\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "53ee26d2-7728-430b-8544-2f01350b3ed9",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 10,
+            "hidden": false,
+            "disabled": false,
+            "label": "TRACKER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Tracker"
+        }
+      },
+      "triggers": {}
+    },
+    "b279ebfb-0b3a-4f33-bc5a-25938ba46b0a": {
+      "typeId": "e4140b42-efde-491a-ad88-21038f0289e2",
+      "name": "ON_UPDATE",
+      "dataOutputs": {},
+      "flowInputs": {},
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 12,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 2112,
+      "y": 34,
+      "id": "b279ebfb-0b3a-4f33-bc5a-25938ba46b0a",
+      "version": 0,
+      "dataInputs": {},
+      "triggers": {}
+    },
+    "d2bb642f-4bd3-4add-a917-840c4591a271": {
+      "typeId": "ec6d827d-4f5c-47ca-8bff-b2722b893eca",
+      "name": "DEFAULT_CHARACTER_BONE_ROTATIONS",
+      "dataOutputs": {
+        "Output": {
+          "type": "UnityEngine.Quaternion[]",
+          "properties": {
+            "order": 10,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Output"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 912,
+      "y": 1313,
+      "id": "d2bb642f-4bd3-4add-a917-840c4591a271",
+      "version": 0,
+      "dataInputs": {},
+      "triggers": {}
+    },
+    "56726c0b-5ffc-44d0-a29b-6a1709a18f51": {
+      "typeId": "06efdecb-24fa-470c-9fd8-d78e15007644",
+      "name": "MINIMUM_CHARACTER_BONE_WEIGHTS",
+      "dataOutputs": {
+        "Output": {
+          "type": "float[]",
+          "properties": {
+            "order": 9,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Output"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1712,
+      "y": 1669,
+      "id": "56726c0b-5ffc-44d0-a29b-6a1709a18f51",
+      "version": 0,
+      "dataInputs": {},
+      "triggers": {}
+    },
+    "913ec80b-a7cc-46c2-b61f-cbd9ba30c8c3": {
+      "typeId": "0236c311-15cb-4298-95a4-ab8d5e0dfaa5",
+      "name": "ON_DISABLE_GRAPH",
+      "dataOutputs": {},
+      "flowInputs": {},
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 24,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 12,
+      "y": 12,
+      "id": "913ec80b-a7cc-46c2-b61f-cbd9ba30c8c3",
+      "version": 0,
+      "dataInputs": {},
+      "triggers": {}
+    },
+    "9f21070e-cbee-4369-a3b8-12015a298af9": {
+      "typeId": "ab232152-67cf-44f9-aff2-bbf1dd28320e",
+      "name": "SWITCH_FLOAT",
+      "dataOutputs": {
+        "Output": {
+          "type": "float",
+          "properties": {
+            "order": 49,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_FLOAT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Output"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1312,
+      "y": 1847,
+      "id": "9f21070e-cbee-4369-a3b8-12015a298af9",
+      "version": 0,
+      "dataInputs": {
+        "Condition": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 9,
+            "hidden": false,
+            "disabled": false,
+            "label": "CONDITION",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Condition"
+        },
+        "IfTrue": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 13,
+            "hidden": false,
+            "disabled": false,
+            "label": "IF_TRUE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IfTrue"
+        },
+        "IfFalse": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 17,
+            "hidden": false,
+            "disabled": false,
+            "label": "IF_FALSE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IfFalse"
+        },
+        "ToTrueTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.25",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 21,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionTime"
+        },
+        "ToTrueTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 26,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionDelay"
+        },
+        "ToTrueTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 31,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionEasing"
+        },
+        "ToFalseTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.4",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 35,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionTime"
+        },
+        "ToFalseTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 40,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionDelay"
+        },
+        "ToFalseTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 45,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionEasing"
+        }
+      },
+      "triggers": {}
+    },
+    "5818d6ff-46fa-41d8-a0fd-1cccd9aa9ca7": {
+      "typeId": "ab232152-67cf-44f9-aff2-bbf1dd28320e",
+      "name": "SWITCH_FLOAT",
+      "dataOutputs": {
+        "Output": {
+          "type": "float",
+          "properties": {
+            "order": 49,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_FLOAT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Output"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1312,
+      "y": 974,
+      "id": "5818d6ff-46fa-41d8-a0fd-1cccd9aa9ca7",
+      "version": 0,
+      "dataInputs": {
+        "Condition": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 9,
+            "hidden": false,
+            "disabled": false,
+            "label": "CONDITION",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Condition"
+        },
+        "IfTrue": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 13,
+            "hidden": false,
+            "disabled": false,
+            "label": "IF_TRUE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IfTrue"
+        },
+        "IfFalse": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 17,
+            "hidden": false,
+            "disabled": false,
+            "label": "IF_FALSE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IfFalse"
+        },
+        "ToTrueTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.25",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 21,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionTime"
+        },
+        "ToTrueTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 26,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionDelay"
+        },
+        "ToTrueTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 31,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionEasing"
+        },
+        "ToFalseTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.4",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 35,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionTime"
+        },
+        "ToFalseTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 40,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionDelay"
+        },
+        "ToFalseTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 45,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionEasing"
+        }
+      },
+      "triggers": {}
+    },
+    "93ca4a44-8bb1-4586-b031-439ee59e6768": {
+      "typeId": "77aad728-2021-4571-a8cf-20e6479bdf86",
+      "name": "SWITCH_ROTATIONS",
+      "dataOutputs": {
+        "Output": {
+          "type": "UnityEngine.Quaternion[]",
+          "properties": {
+            "order": 50,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_ROTATIONS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Output"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1312,
+      "y": 189,
+      "id": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "version": 0,
+      "dataInputs": {
+        "Condition": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 10,
+            "hidden": false,
+            "disabled": false,
+            "label": "CONDITION",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Condition"
+        },
+        "ToTrueTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.25",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 22,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionTime"
+        },
+        "ToTrueTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 27,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionDelay"
+        },
+        "ToTrueTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 32,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionEasing"
+        },
+        "ToFalseTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.4",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 36,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionTime"
+        },
+        "ToFalseTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 41,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionDelay"
+        },
+        "ToFalseTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 46,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionEasing"
+        }
+      },
+      "triggers": {}
+    },
+    "ee5f9007-99d2-4165-9edc-c9a9b8e43fbe": {
+      "typeId": "2c7d15ce-6d30-465e-85ae-5a7aab7997d6",
+      "name": "RESET_CHARACTER_BONES",
+      "dataOutputs": {},
+      "flowInputs": {
+        "Enter": {
+          "properties": {
+            "order": 14,
+            "hidden": false,
+            "disabled": false,
+            "label": "ENTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Enter"
+        }
+      },
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 29,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 412,
+      "y": 12,
+      "id": "ee5f9007-99d2-4165-9edc-c9a9b8e43fbe",
+      "version": 0,
+      "dataInputs": {
+        "Character": {
+          "type": "Warudo.Plugins.Core.Assets.Character.CharacterAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"29399e49-1c26-41bb-b40f-294dc0590f68\",\"name\":\"Character 1\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "973633d3-3a88-44a6-8b9e-7de641c86980",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 10,
+            "hidden": false,
+            "disabled": false,
+            "label": "CHARACTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Character"
+        }
+      },
+      "triggers": {}
+    },
+    "1f75b7f8-2a9c-41be-9dff-39759422167e": {
+      "typeId": "392d285d-4cfc-44a3-90b7-2c647eac40c0",
+      "name": "SUBTRACT_FLOAT",
+      "dataOutputs": {
+        "Result": {
+          "type": "float",
+          "properties": {
+            "order": 14,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_FLOAT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Result"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 2512,
+      "y": 2691,
+      "id": "1f75b7f8-2a9c-41be-9dff-39759422167e",
+      "version": 0,
+      "dataInputs": {
+        "A": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 8,
+            "hidden": false,
+            "disabled": false,
+            "label": "A",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "A"
+        },
+        "B": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 11,
+            "hidden": false,
+            "disabled": false,
+            "label": "B",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "B"
+        }
+      },
+      "triggers": {}
+    },
+    "3518c4ae-223e-4aa6-bcc5-89c30258f401": {
+      "typeId": "c0a3ce6b-f769-4459-b3c0-9d27986fd437",
+      "name": "CONSTRUCT_CHARACTER_BONE_WEIGHTS",
+      "dataOutputs": {
+        "BoneWeights": {
+          "type": "float[]",
+          "properties": {
+            "order": 54,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_BONE_WEIGHTS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "BoneWeights"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1712,
+      "y": 974,
+      "id": "3518c4ae-223e-4aa6-bcc5-89c30258f401",
+      "version": 0,
+      "dataInputs": {
+        "Face": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 9,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_FACE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Face"
+        },
+        "Head": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 14,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_HEAD",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Head"
+        },
+        "Pelvis": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 19,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_PELVIS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Pelvis"
+        },
+        "LeftArm": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 24,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_LEFT_ARM",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "LeftArm"
+        },
+        "RightArm": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 29,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_RIGHT_ARM",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RightArm"
+        },
+        "LeftFingers": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 34,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_LEFT_FINGERS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "LeftFingers"
+        },
+        "RightFingers": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 39,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_RIGHT_FINGERS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RightFingers"
+        },
+        "LeftLeg": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 44,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_LEFT_LEG",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "LeftLeg"
+        },
+        "RightLeg": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "1.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 49,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_WEIGHTS_RIGHT_LEG",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RightLeg"
+        }
+      },
+      "triggers": {}
+    },
+    "19c6b1f3-af3c-4514-9c85-d823a58bf885": {
+      "typeId": "392d285d-4cfc-44a3-90b7-2c647eac40c0",
+      "name": "SUBTRACT_FLOAT",
+      "dataOutputs": {
+        "Result": {
+          "type": "float",
+          "properties": {
+            "order": 14,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_FLOAT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Result"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 3312,
+      "y": 2905,
+      "id": "19c6b1f3-af3c-4514-9c85-d823a58bf885",
+      "version": 0,
+      "dataInputs": {
+        "A": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 8,
+            "hidden": false,
+            "disabled": false,
+            "label": "A",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "A"
+        },
+        "B": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 11,
+            "hidden": false,
+            "disabled": false,
+            "label": "B",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "B"
+        }
+      },
+      "triggers": {}
+    },
+    "9eafff56-1bbd-466e-a869-d855b34e8537": {
+      "typeId": "0302632d-71bd-41bf-991d-2ac451f7b0a6",
+      "name": "MERGE_CHARACTER_BONE_ROTATIONS",
+      "dataOutputs": {
+        "BoneRotations": {
+          "type": "UnityEngine.Quaternion[]",
+          "properties": {
+            "order": 46,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_BONE_ROTATIONS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "BoneRotations"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1712,
+      "y": 189,
+      "id": "9eafff56-1bbd-466e-a869-d855b34e8537",
+      "version": 0,
+      "dataInputs": {},
+      "triggers": {}
+    },
+    "460a2223-3026-440d-80ab-4bcc2ffa9d86": {
+      "typeId": "e65a7d55-25e1-42d2-9643-b0d855aa5903",
+      "name": "SWITCH_FLOATS",
+      "dataOutputs": {
+        "Output": {
+          "type": "float[]",
+          "properties": {
+            "order": 49,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_FLOATS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Output"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 2112,
+      "y": 974,
+      "id": "460a2223-3026-440d-80ab-4bcc2ffa9d86",
+      "version": 0,
+      "dataInputs": {
+        "Condition": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 9,
+            "hidden": false,
+            "disabled": false,
+            "label": "CONDITION",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Condition"
+        },
+        "IfTrue": {
+          "type": "float[]",
+          "typeKind": "ValueArray",
+          "defaultValue": "[]",
+          "value": "[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 13,
+            "hidden": false,
+            "disabled": false,
+            "label": "IF_TRUE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IfTrue"
+        },
+        "IfFalse": {
+          "type": "float[]",
+          "typeKind": "ValueArray",
+          "defaultValue": "[]",
+          "value": "[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 17,
+            "hidden": false,
+            "disabled": false,
+            "label": "IF_FALSE",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "IfFalse"
+        },
+        "ToTrueTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.25",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 21,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionTime"
+        },
+        "ToTrueTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 26,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionDelay"
+        },
+        "ToTrueTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 31,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_TRUE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToTrueTransitionEasing"
+        },
+        "ToFalseTransitionTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.4",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 35,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionTime"
+        },
+        "ToFalseTransitionDelay": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "0.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 40,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_DELAY",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionDelay"
+        },
+        "ToFalseTransitionEasing": {
+          "type": "DG.Tweening.Ease",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"InOutSine\",\"value\":4,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 45,
+            "hidden": false,
+            "disabled": false,
+            "label": "TO_FALSE_TRANSITION_EASING",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "ToFalseTransitionEasing"
+        }
+      },
+      "triggers": {}
+    },
+    "2e031a03-2eb9-4a75-839d-763c337378c1": {
+      "typeId": "cb98995d-2be8-4ab8-b175-a81623163486",
+      "name": "SMOOTH_ROTATIONS",
+      "dataOutputs": {
+        "SmoothedRotations": {
+          "type": "UnityEngine.Quaternion[]",
+          "properties": {
+            "order": 19,
+            "hidden": false,
+            "disabled": false,
+            "label": "OUTPUT_ROTATIONS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "SmoothedRotations"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 2112,
+      "y": 189,
+      "id": "2e031a03-2eb9-4a75-839d-763c337378c1",
+      "version": 0,
+      "dataInputs": {
+        "SmoothTime": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.4",
+          "value": "0.4",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 2,
+              "step": 0.01
+            },
+            "order": 14,
+            "hidden": false,
+            "disabled": false,
+            "label": "SMOOTH_TIME",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "SmoothTime"
+        }
+      },
+      "triggers": {}
+    },
+    "2f2a82cb-d443-494d-88e5-23aa3ec0d8c0": {
+      "typeId": "9726cb75-0db9-4a0e-a682-442fb1f074ce",
+      "name": "OVERRIDE_CHARACTER_BONE_ROTATIONS",
+      "dataOutputs": {},
+      "flowInputs": {
+        "Enter": {
+          "properties": {
+            "order": 27,
+            "hidden": false,
+            "disabled": false,
+            "label": "ENTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Enter"
+        }
+      },
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 55,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 2512,
+      "y": 34,
+      "id": "2f2a82cb-d443-494d-88e5-23aa3ec0d8c0",
+      "version": 0,
+      "dataInputs": {
+        "Character": {
+          "type": "Warudo.Plugins.Core.Assets.Character.CharacterAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"29399e49-1c26-41bb-b40f-294dc0590f68\",\"name\":\"Character 1\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "0b5be72f-7060-4301-a88a-ed0f0a88f46f",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 10,
+            "hidden": false,
+            "disabled": false,
+            "label": "CHARACTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Character"
+        },
+        "BoneRotationWeights": {
+          "type": "float[]",
+          "typeKind": "ValueArray",
+          "defaultValue": "[]",
+          "value": "[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": null,
+              "max": null,
+              "step": 0.1
+            },
+            "order": 18,
+            "hidden": false,
+            "disabled": false,
+            "label": "BONE_ROTATION_WEIGHTS",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "BoneRotationWeights"
+        },
+        "Immediate": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 22,
+            "hidden": false,
+            "disabled": false,
+            "label": "IMMEDIATE",
+            "description": "IMMEDIATE_BONE_MANIPULATION_DESCRIPTION",
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Immediate"
+        }
+      },
+      "triggers": {}
+    },
+    "6cba86a2-ca50-49ed-a053-a6ad404085c4": {
+      "typeId": "70b5ebe8-55d4-45db-b783-9e0f598ae302",
+      "name": "OVERRIDE_CHARACTER_LIMB_IK_POSITION_WEIGHT",
+      "dataOutputs": {},
+      "flowInputs": {
+        "Enter": {
+          "properties": {
+            "order": 28,
+            "hidden": false,
+            "disabled": false,
+            "label": "ENTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Enter"
+        }
+      },
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 54,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 2912,
+      "y": 34,
+      "id": "6cba86a2-ca50-49ed-a053-a6ad404085c4",
+      "version": 0,
+      "dataInputs": {
+        "Character": {
+          "type": "Warudo.Plugins.Core.Assets.Character.CharacterAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"29399e49-1c26-41bb-b40f-294dc0590f68\",\"name\":\"Character 1\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "a5a34c6b-8903-4e5c-bca5-5071284e4c8a",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 11,
+            "hidden": false,
+            "disabled": false,
+            "label": "CHARACTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Character"
+        },
+        "Limb": {
+          "type": "Warudo.Plugins.Core.Assets.Character.Limb",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"Left Hand\",\"value\":0,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"Left Hand\",\"value\":0,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 15,
+            "hidden": false,
+            "disabled": false,
+            "label": "LIMB",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Limb"
+        },
+        "PositionWeight": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 19,
+            "hidden": false,
+            "disabled": false,
+            "label": "POSITION_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "PositionWeight"
+        },
+        "RelativeToConfiguredWeight": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "true",
+          "value": "true",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 24,
+            "hidden": false,
+            "disabled": false,
+            "label": "RELATIVE_TO_CONFIGURED_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RelativeToConfiguredWeight"
+        }
+      },
+      "triggers": {}
+    },
+    "25f27a45-c5e5-4d0e-936a-5e0ee690a74b": {
+      "typeId": "d0ba15f6-07a8-4776-80ee-679b864b5ee3",
+      "name": "OVERRIDE_CHARACTER_LIMB_IK_ROTATION_WEIGHT",
+      "dataOutputs": {},
+      "flowInputs": {
+        "Enter": {
+          "properties": {
+            "order": 28,
+            "hidden": false,
+            "disabled": false,
+            "label": "ENTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Enter"
+        }
+      },
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 54,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 3312,
+      "y": 23,
+      "id": "25f27a45-c5e5-4d0e-936a-5e0ee690a74b",
+      "version": 0,
+      "dataInputs": {
+        "Character": {
+          "type": "Warudo.Plugins.Core.Assets.Character.CharacterAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"29399e49-1c26-41bb-b40f-294dc0590f68\",\"name\":\"Character 1\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "ba6ee393-3526-457e-9208-ba3b55f40b99",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 11,
+            "hidden": false,
+            "disabled": false,
+            "label": "CHARACTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Character"
+        },
+        "Limb": {
+          "type": "Warudo.Plugins.Core.Assets.Character.Limb",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"Left Hand\",\"value\":0,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"Left Hand\",\"value\":0,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 15,
+            "hidden": false,
+            "disabled": false,
+            "label": "LIMB",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Limb"
+        },
+        "RotationWeight": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 19,
+            "hidden": false,
+            "disabled": false,
+            "label": "ROTATION_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RotationWeight"
+        },
+        "RelativeToConfiguredWeight": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "true",
+          "value": "true",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 24,
+            "hidden": false,
+            "disabled": false,
+            "label": "RELATIVE_TO_CONFIGURED_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RelativeToConfiguredWeight"
+        }
+      },
+      "triggers": {}
+    },
+    "b444438e-5427-4063-a4ca-c2323875ae0b": {
+      "typeId": "70b5ebe8-55d4-45db-b783-9e0f598ae302",
+      "name": "OVERRIDE_CHARACTER_LIMB_IK_POSITION_WEIGHT",
+      "dataOutputs": {},
+      "flowInputs": {
+        "Enter": {
+          "properties": {
+            "order": 28,
+            "hidden": false,
+            "disabled": false,
+            "label": "ENTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Enter"
+        }
+      },
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 54,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 3712,
+      "y": 23,
+      "id": "b444438e-5427-4063-a4ca-c2323875ae0b",
+      "version": 0,
+      "dataInputs": {
+        "Character": {
+          "type": "Warudo.Plugins.Core.Assets.Character.CharacterAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"29399e49-1c26-41bb-b40f-294dc0590f68\",\"name\":\"Character 1\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "d40cafe2-cc6c-45db-90b7-8212bf4d6ff4",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 11,
+            "hidden": false,
+            "disabled": false,
+            "label": "CHARACTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Character"
+        },
+        "Limb": {
+          "type": "Warudo.Plugins.Core.Assets.Character.Limb",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"Left Hand\",\"value\":0,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"Right Hand\",\"value\":1,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 15,
+            "hidden": false,
+            "disabled": false,
+            "label": "LIMB",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Limb"
+        },
+        "PositionWeight": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 19,
+            "hidden": false,
+            "disabled": false,
+            "label": "POSITION_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "PositionWeight"
+        },
+        "RelativeToConfiguredWeight": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "true",
+          "value": "true",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 24,
+            "hidden": false,
+            "disabled": false,
+            "label": "RELATIVE_TO_CONFIGURED_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RelativeToConfiguredWeight"
+        }
+      },
+      "triggers": {}
+    },
+    "13b45b34-85d0-4633-8545-0eea37cf4a60": {
+      "typeId": "d0ba15f6-07a8-4776-80ee-679b864b5ee3",
+      "name": "OVERRIDE_CHARACTER_LIMB_IK_ROTATION_WEIGHT",
+      "dataOutputs": {},
+      "flowInputs": {
+        "Enter": {
+          "properties": {
+            "order": 28,
+            "hidden": false,
+            "disabled": false,
+            "label": "ENTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Enter"
+        }
+      },
+      "flowOutputs": {
+        "Exit": {
+          "properties": {
+            "order": 54,
+            "hidden": false,
+            "disabled": false,
+            "label": "EXIT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Exit"
+        }
+      },
+      "x": 4112,
+      "y": 12,
+      "id": "13b45b34-85d0-4633-8545-0eea37cf4a60",
+      "version": 0,
+      "dataInputs": {
+        "Character": {
+          "type": "Warudo.Plugins.Core.Assets.Character.CharacterAsset",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"29399e49-1c26-41bb-b40f-294dc0590f68\",\"name\":\"Character 1\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "5c5e55db-8837-4a68-8f73-60dbd83c7a8b",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 11,
+            "hidden": false,
+            "disabled": false,
+            "label": "CHARACTER",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Character"
+        },
+        "Limb": {
+          "type": "Warudo.Plugins.Core.Assets.Character.Limb",
+          "typeKind": "Enum",
+          "defaultValue": "{\"label\":\"Left Hand\",\"value\":0,\"description\":null,\"icon\":null}",
+          "value": "{\"label\":\"Right Hand\",\"value\":1,\"description\":null,\"icon\":null}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "cardSelect": false
+            },
+            "order": 15,
+            "hidden": false,
+            "disabled": false,
+            "label": "LIMB",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Limb"
+        },
+        "RotationWeight": {
+          "type": "float",
+          "typeKind": "Value",
+          "defaultValue": "0.0",
+          "value": "1.0",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "order": 19,
+            "hidden": false,
+            "disabled": false,
+            "label": "ROTATION_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RotationWeight"
+        },
+        "RelativeToConfiguredWeight": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "true",
+          "value": "true",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 24,
+            "hidden": false,
+            "disabled": false,
+            "label": "RELATIVE_TO_CONFIGURED_WEIGHT",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "RelativeToConfiguredWeight"
+        }
+      },
+      "triggers": {}
+    },
+    "cb9c0734-9b0f-4ac5-a9c9-9f912df6b3de": {
+      "typeId": "6fc12330-a22a-46f7-afc6-770be98e0983",
+      "name": "MIDI API Tracking Condition",
+      "dataOutputs": {
+        "Allowed": {
+          "type": "bool",
+          "properties": {
+            "order": 226,
+            "hidden": false,
+            "disabled": false,
+            "label": "Allowed",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Allowed"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1262,
+      "y": 1154,
+      "id": "cb9c0734-9b0f-4ac5-a9c9-9f912df6b3de",
+      "version": 0,
+      "dataInputs": {
+        "Gate": {
+          "type": "MidiApiLeapMotionGate",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"8564ec93-aa1b-482e-a248-5eb84fdffbe3\",\"name\":\"MIDI API Leap Motion Gate\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "0c319e3e-fba6-43dc-a237-3fb6819e6c42",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 220,
+            "hidden": false,
+            "disabled": false,
+            "label": "Gate",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Gate"
+        },
+        "Tracked": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 223,
+            "hidden": false,
+            "disabled": false,
+            "label": "Tracked",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Tracked"
+        }
+      },
+      "triggers": {}
+    },
+    "7b1138fa-88f0-453e-9fbc-b2a07f48399b": {
+      "typeId": "6fc12330-a22a-46f7-afc6-770be98e0983",
+      "name": "MIDI API Tracking Condition",
+      "dataOutputs": {
+        "Allowed": {
+          "type": "bool",
+          "properties": {
+            "order": 226,
+            "hidden": false,
+            "disabled": false,
+            "label": "Allowed",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Allowed"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1262,
+      "y": 1334,
+      "id": "7b1138fa-88f0-453e-9fbc-b2a07f48399b",
+      "version": 0,
+      "dataInputs": {
+        "Gate": {
+          "type": "MidiApiLeapMotionGate",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"8564ec93-aa1b-482e-a248-5eb84fdffbe3\",\"name\":\"MIDI API Leap Motion Gate\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "1e33bc00-38ca-4946-9688-c4ca5dc77b29",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 220,
+            "hidden": false,
+            "disabled": false,
+            "label": "Gate",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Gate"
+        },
+        "Tracked": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 223,
+            "hidden": false,
+            "disabled": false,
+            "label": "Tracked",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Tracked"
+        }
+      },
+      "triggers": {}
+    },
+    "56e4ad05-f5bd-4420-b661-56eef54ef729": {
+      "typeId": "6fc12330-a22a-46f7-afc6-770be98e0983",
+      "name": "MIDI API Tracking Condition",
+      "dataOutputs": {
+        "Allowed": {
+          "type": "bool",
+          "properties": {
+            "order": 226,
+            "hidden": false,
+            "disabled": false,
+            "label": "Allowed",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Allowed"
+        }
+      },
+      "flowInputs": {},
+      "flowOutputs": {},
+      "x": 1262,
+      "y": 1514,
+      "id": "56e4ad05-f5bd-4420-b661-56eef54ef729",
+      "version": 0,
+      "dataInputs": {
+        "Gate": {
+          "type": "MidiApiLeapMotionGate",
+          "typeKind": "Asset",
+          "defaultValue": null,
+          "value": "{\"id\":\"8564ec93-aa1b-482e-a248-5eb84fdffbe3\",\"name\":\"MIDI API Leap Motion Gate\"}",
+          "properties": {
+            "transient": false,
+            "typeProperties": {
+              "markdown": false,
+              "markdownPrimary": false,
+              "multiline": false,
+              "autoComplete": true,
+              "autoCompleteId": "a1202370-4e20-43fa-b11a-45433e160b42",
+              "forceSelection": true,
+              "defaultLabel": null,
+              "previewGallery": false
+            },
+            "order": 220,
+            "hidden": false,
+            "disabled": false,
+            "label": "Gate",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Gate"
+        },
+        "Tracked": {
+          "type": "bool",
+          "typeKind": "Value",
+          "defaultValue": "false",
+          "value": "false",
+          "properties": {
+            "transient": false,
+            "typeProperties": null,
+            "order": 223,
+            "hidden": false,
+            "disabled": false,
+            "label": "Tracked",
+            "description": null,
+            "sectionTitle": null,
+            "sectionHidden": false
+          },
+          "key": "Tracked"
+        }
+      },
+      "triggers": {}
+    }
+  },
+  "dataConnections": [
+    {
+      "outputNode": "cb9c0734-9b0f-4ac5-a9c9-9f912df6b3de",
+      "inputNode": "9f21070e-cbee-4369-a3b8-12015a298af9",
+      "outputPort": "Allowed",
+      "inputPort": "Condition"
+    },
+    {
+      "outputNode": "7b1138fa-88f0-453e-9fbc-b2a07f48399b",
+      "inputNode": "5818d6ff-46fa-41d8-a0fd-1cccd9aa9ca7",
+      "outputPort": "Allowed",
+      "inputPort": "Condition"
+    },
+    {
+      "outputNode": "9a5be77f-c00a-491c-b0ba-4a4a4efd85aa",
+      "inputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "outputPort": "BoneRotations",
+      "inputPort": "IfTrue"
+    },
+    {
+      "outputNode": "56e4ad05-f5bd-4420-b661-56eef54ef729",
+      "inputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "outputPort": "Allowed",
+      "inputPort": "Condition"
+    },
+    {
+      "outputNode": "d2bb642f-4bd3-4add-a917-840c4591a271",
+      "inputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "outputPort": "Output",
+      "inputPort": "IfFalse"
+    },
+    {
+      "outputNode": "9f21070e-cbee-4369-a3b8-12015a298af9",
+      "inputNode": "1f75b7f8-2a9c-41be-9dff-39759422167e",
+      "outputPort": "Output",
+      "inputPort": "B"
+    },
+    {
+      "outputNode": "9f21070e-cbee-4369-a3b8-12015a298af9",
+      "inputNode": "3518c4ae-223e-4aa6-bcc5-89c30258f401",
+      "outputPort": "Output",
+      "inputPort": "LeftFingers"
+    },
+    {
+      "outputNode": "9f21070e-cbee-4369-a3b8-12015a298af9",
+      "inputNode": "3518c4ae-223e-4aa6-bcc5-89c30258f401",
+      "outputPort": "Output",
+      "inputPort": "LeftArm"
+    },
+    {
+      "outputNode": "5818d6ff-46fa-41d8-a0fd-1cccd9aa9ca7",
+      "inputNode": "3518c4ae-223e-4aa6-bcc5-89c30258f401",
+      "outputPort": "Output",
+      "inputPort": "RightArm"
+    },
+    {
+      "outputNode": "5818d6ff-46fa-41d8-a0fd-1cccd9aa9ca7",
+      "inputNode": "3518c4ae-223e-4aa6-bcc5-89c30258f401",
+      "outputPort": "Output",
+      "inputPort": "RightFingers"
+    },
+    {
+      "outputNode": "5818d6ff-46fa-41d8-a0fd-1cccd9aa9ca7",
+      "inputNode": "19c6b1f3-af3c-4514-9c85-d823a58bf885",
+      "outputPort": "Output",
+      "inputPort": "B"
+    },
+    {
+      "outputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "inputNode": "9eafff56-1bbd-466e-a869-d855b34e8537",
+      "outputPort": "Output",
+      "inputPort": "LeftArm"
+    },
+    {
+      "outputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "inputNode": "9eafff56-1bbd-466e-a869-d855b34e8537",
+      "outputPort": "Output",
+      "inputPort": "RightArm"
+    },
+    {
+      "outputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "inputNode": "9eafff56-1bbd-466e-a869-d855b34e8537",
+      "outputPort": "Output",
+      "inputPort": "LeftFingers"
+    },
+    {
+      "outputNode": "93ca4a44-8bb1-4586-b031-439ee59e6768",
+      "inputNode": "9eafff56-1bbd-466e-a869-d855b34e8537",
+      "outputPort": "Output",
+      "inputPort": "RightFingers"
+    },
+    {
+      "outputNode": "3518c4ae-223e-4aa6-bcc5-89c30258f401",
+      "inputNode": "460a2223-3026-440d-80ab-4bcc2ffa9d86",
+      "outputPort": "BoneWeights",
+      "inputPort": "IfTrue"
+    },
+    {
+      "outputNode": "56726c0b-5ffc-44d0-a29b-6a1709a18f51",
+      "inputNode": "460a2223-3026-440d-80ab-4bcc2ffa9d86",
+      "outputPort": "Output",
+      "inputPort": "IfFalse"
+    },
+    {
+      "outputNode": "56e4ad05-f5bd-4420-b661-56eef54ef729",
+      "inputNode": "460a2223-3026-440d-80ab-4bcc2ffa9d86",
+      "outputPort": "Allowed",
+      "inputPort": "Condition"
+    },
+    {
+      "outputNode": "9eafff56-1bbd-466e-a869-d855b34e8537",
+      "inputNode": "2e031a03-2eb9-4a75-839d-763c337378c1",
+      "outputPort": "BoneRotations",
+      "inputPort": "Rotations"
+    },
+    {
+      "outputNode": "460a2223-3026-440d-80ab-4bcc2ffa9d86",
+      "inputNode": "2f2a82cb-d443-494d-88e5-23aa3ec0d8c0",
+      "outputPort": "Output",
+      "inputPort": "BoneRotationWeights"
+    },
+    {
+      "outputNode": "2e031a03-2eb9-4a75-839d-763c337378c1",
+      "inputNode": "2f2a82cb-d443-494d-88e5-23aa3ec0d8c0",
+      "outputPort": "SmoothedRotations",
+      "inputPort": "BoneLocalRotations"
+    },
+    {
+      "outputNode": "1f75b7f8-2a9c-41be-9dff-39759422167e",
+      "inputNode": "6cba86a2-ca50-49ed-a053-a6ad404085c4",
+      "outputPort": "Result",
+      "inputPort": "PositionWeight"
+    },
+    {
+      "outputNode": "1f75b7f8-2a9c-41be-9dff-39759422167e",
+      "inputNode": "25f27a45-c5e5-4d0e-936a-5e0ee690a74b",
+      "outputPort": "Result",
+      "inputPort": "RotationWeight"
+    },
+    {
+      "outputNode": "19c6b1f3-af3c-4514-9c85-d823a58bf885",
+      "inputNode": "b444438e-5427-4063-a4ca-c2323875ae0b",
+      "outputPort": "Result",
+      "inputPort": "PositionWeight"
+    },
+    {
+      "outputNode": "19c6b1f3-af3c-4514-9c85-d823a58bf885",
+      "inputNode": "13b45b34-85d0-4633-8545-0eea37cf4a60",
+      "outputPort": "Result",
+      "inputPort": "RotationWeight"
+    },
+    {
+      "outputNode": "9a5be77f-c00a-491c-b0ba-4a4a4efd85aa",
+      "inputNode": "cb9c0734-9b0f-4ac5-a9c9-9f912df6b3de",
+      "outputPort": "IsLeftHandTracked",
+      "inputPort": "Tracked"
+    },
+    {
+      "outputNode": "9a5be77f-c00a-491c-b0ba-4a4a4efd85aa",
+      "inputNode": "7b1138fa-88f0-453e-9fbc-b2a07f48399b",
+      "outputPort": "IsRightHandTracked",
+      "inputPort": "Tracked"
+    },
+    {
+      "outputNode": "9a5be77f-c00a-491c-b0ba-4a4a4efd85aa",
+      "inputNode": "56e4ad05-f5bd-4420-b661-56eef54ef729",
+      "outputPort": "IsTracked",
+      "inputPort": "Tracked"
+    }
+  ],
+  "flowConnections": [
+    {
+      "outputNode": "913ec80b-a7cc-46c2-b61f-cbd9ba30c8c3",
+      "inputNode": "ee5f9007-99d2-4165-9edc-c9a9b8e43fbe",
+      "outputPort": "Exit",
+      "inputPort": "Enter"
+    },
+    {
+      "outputNode": "b279ebfb-0b3a-4f33-bc5a-25938ba46b0a",
+      "inputNode": "2f2a82cb-d443-494d-88e5-23aa3ec0d8c0",
+      "outputPort": "Exit",
+      "inputPort": "Enter"
+    },
+    {
+      "outputNode": "2f2a82cb-d443-494d-88e5-23aa3ec0d8c0",
+      "inputNode": "6cba86a2-ca50-49ed-a053-a6ad404085c4",
+      "outputPort": "Exit",
+      "inputPort": "Enter"
+    },
+    {
+      "outputNode": "6cba86a2-ca50-49ed-a053-a6ad404085c4",
+      "inputNode": "25f27a45-c5e5-4d0e-936a-5e0ee690a74b",
+      "outputPort": "Exit",
+      "inputPort": "Enter"
+    },
+    {
+      "outputNode": "25f27a45-c5e5-4d0e-936a-5e0ee690a74b",
+      "inputNode": "b444438e-5427-4063-a4ca-c2323875ae0b",
+      "outputPort": "Exit",
+      "inputPort": "Enter"
+    },
+    {
+      "outputNode": "b444438e-5427-4063-a4ca-c2323875ae0b",
+      "inputNode": "13b45b34-85d0-4633-8545-0eea37cf4a60",
+      "outputPort": "Exit",
+      "inputPort": "Enter"
+    }
+  ],
+  "properties": {
+    "header": null,
+    "collapsed": false,
+    "id": "74a9be23-a432-40eb-bdc0-d73ffe5740b8",
+    "version": 0,
+    "dataInputs": {
+      "Variables": {
+        "type": "Warudo.Core.Graphs.GraphVariable[]",
+        "typeKind": "StructuredDataArray",
+        "defaultValue": "[]",
+        "value": "[]",
+        "properties": {
+          "transient": false,
+          "typeProperties": {},
+          "order": 13,
+          "hidden": false,
+          "disabled": false,
+          "label": "Variables",
+          "description": null,
+          "sectionTitle": null,
+          "sectionHidden": false
+        },
+        "key": "Variables"
+      }
+    },
+    "triggers": {}
+  }
+}
